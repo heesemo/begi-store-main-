@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Telegram Web App</title>
+    
+    <!-- Подключение Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .user-info {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-info p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        
+        .button {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 12px 0;
+            background-color: #ffffff;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #667eea;
+        }
+        
+        .card p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👋 Привет!</h1>
+        
+        <!-- Статус подключения -->
+        <div class="status" id="status">
+            Проверка подключения к Telegram...
+        </div>
+        
+        <!-- Информация о пользователе -->
+        <div class="user-info" id="userInfo">
+            <p><strong>🆔 ID:</strong> <span id="userId">Недоступно</span></p>
+            <p><strong>👤 Имя:</strong> <span id="userName">Недоступно</span></p>
+            <p><strong>@ Username:</strong> <span id="userUsername">Недоступно</span></p>
+        </div>
+        
+        <!-- Карточка с информацией -->
+        <div class="card">
+            <h2>📱 Telegram Web App</h2>
+            <p>Это веб-приложение работает как внутри Telegram, так и в обычном браузере. Попробуйте открыть его через бота в Telegram для полного функционала!</p>
+        </div>
+        
+        <!-- Кнопки действий -->
+        <button class="button" onclick="showAlert()">🔔 Показать уведомление</button>
+        <button class="button" onclick="closeApp()">❌ Закрыть приложение</button>
+        <button class="button" onclick="openLink()">🔗 Открыть ссылку</button>
+        
+        <!-- Еще одна карточка -->
+        <div class="card">
+            <h2>✨ Возможности</h2>
+            <p>• Автоматическая адаптация темы Telegram<br>
+               • Доступ к данным пользователя (в Telegram)<br>
+               • Нативные уведомления<br>
+               • Красивый дизайн<br>
+               • Работает везде!</p>
+        </div>
+    </div>
+    
+    <script>
+        // Проверяем, запущено ли приложение в Telegram
+        let tg = window.Telegram.WebApp;
+        let isInTelegram = false;
